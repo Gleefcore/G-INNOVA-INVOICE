@@ -1,0 +1,35 @@
+{
+  "name": "aurevia-invoice-saas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Aurevia Invoice — premium international SaaS invoicing platform",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "decimal.js": "latest",
+    "firebase": "latest",
+    "framer-motion": "latest",
+    "html2canvas": "latest",
+    "jspdf": "latest",
+    "lucide-react": "latest",
+    "motion": "^12.42.2",
+    "react": "latest",
+    "react-dom": "latest"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@vitejs/plugin-react": "latest",
+    "tailwindcss": "^4.3.3",
+    "typescript": "latest",
+    "vite": "latest",
+    "vitest": "latest"
+  }
+}

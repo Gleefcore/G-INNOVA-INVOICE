@@ -1,0 +1,233 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* Class-based Dark Mode variant support in Tailwind CSS v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "Space Grotesk", sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Custom Premium Colors - Fireart Task Management Style with Beautiful Luxury Gold */
+  --color-luxury-navy: #F8FAFC;
+  --color-luxury-gold: #C5A85C;
+  --color-luxury-gold-dark: #9E7F3D;
+  --color-luxury-gold-light: #F8F4E6;
+  --color-luxury-sand: #0F172A;
+  --color-luxury-slate: #FFFFFF;
+}
+
+/* Custom Dark Mode CSS properties override */
+.dark {
+  --color-luxury-navy: #090D16;
+  --color-luxury-sand: #F8FAFC;
+  --color-luxury-slate: #121824;
+  --color-luxury-gold-light: #1A1712;
+  color-scheme: dark;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-luxury-navy);
+    color: var(--color-luxury-sand);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8FAFC;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #090D16;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D1D5DB;
+  border-radius: 3px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #1E293B;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9CA3AF;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Custom styles for A4 Invoice Layout live preview */
+.invoice-container {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 20mm;
+  margin: 0 auto;
+  background-color: #ffffff;
+  color: #1e293b;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  font-size: 11pt;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+/* Hide standard scrollbars for live preview if needed */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom backdrop glassy effects */
+.glass-panel {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.02), 0 2px 8px -1px rgba(15, 23, 42, 0.01);
+}
+
+.gold-glow {
+  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.01);
+}
+
+.gold-border-gradient {
+  border-image: linear-gradient(to right, #C5A85C, #E6D5AC, #9E7F3D) 1;
+}
+
+/* Let's style standard cards, pages, and components dynamically without breaking printable invoice preview sheets */
+.dark .bg-white:not(.invoice-container, .invoice-container *, .invoice-template-selector, .invoice-template-selector *) {
+  background-color: #121824 !important;
+}
+
+.dark .glass-panel:not(.invoice-container, .invoice-container *) {
+  background-color: #121824 !important;
+  border-color: rgba(51, 65, 85, 0.4) !important;
+}
+
+.dark header {
+  background-color: rgba(18, 24, 36, 0.9) !important;
+  border-color: rgba(51, 65, 85, 0.3) !important;
+}
+
+.dark .bg-slate-50:not(.invoice-container, .invoice-container *, .invoice-template-selector, .invoice-template-selector *) {
+  background-color: #1E293B !important;
+}
+
+.dark .bg-slate-100:not(.invoice-container, .invoice-container *),
+.dark .bg-slate-100\/80:not(.invoice-container, .invoice-container *) {
+  background-color: #1E293B !important;
+}
+
+.dark .border-slate-100:not(.invoice-container, .invoice-container *),
+.dark .border-slate-200:not(.invoice-container, .invoice-container *),
+.dark .border-slate-200\/50:not(.invoice-container, .invoice-container *) {
+  border-color: rgba(51, 65, 85, 0.4) !important;
+}
+
+.dark .text-slate-900:not(.invoice-container, .invoice-container *),
+.dark .text-slate-800:not(.invoice-container, .invoice-container *),
+.dark .text-slate-700:not(.invoice-container, .invoice-container *) {
+  color: #F8FAFC !important;
+}
+
+.dark .text-slate-600:not(.invoice-container, .invoice-container *),
+.dark .text-slate-500:not(.invoice-container, .invoice-container *) {
+  color: #94A3B8 !important;
+}
+
+.dark .text-slate-400:not(.invoice-container, .invoice-container *) {
+  color: #64748B !important;
+}
+
+.dark .text-stone-200:not(.invoice-container, .invoice-container *),
+.dark .text-stone-300:not(.invoice-container, .invoice-container *) {
+  color: #F8FAFC !important;
+}
+
+.dark .text-stone-400:not(.invoice-container, .invoice-container *),
+.dark .text-stone-500:not(.invoice-container, .invoice-container *) {
+  color: #94A3B8 !important;
+}
+
+/* Ensure inputs, selects, and textareas look stunningly dark-mode compatible */
+.dark input[type="text"],
+.dark input[type="number"],
+.dark input[type="email"],
+.dark input[type="url"],
+.dark input[type="date"],
+.dark textarea,
+.dark select {
+  background-color: #1E293B !important;
+  border-color: rgba(197, 168, 92, 0.25) !important;
+  color: #F8FAFC !important;
+}
+
+.dark input[type="text"]:focus,
+.dark input[type="number"]:focus,
+.dark input[type="email"]:focus,
+.dark input[type="url"]:focus,
+.dark input[type="date"]:focus,
+.dark textarea:focus,
+.dark select:focus {
+  border-color: #C5A85C !important;
+  box-shadow: 0 0 0 2px rgba(197, 168, 92, 0.1) !important;
+}
+
+.dark select option {
+  background-color: #121824 !important;
+  color: #F8FAFC !important;
+}
+
+/* Specific component fixes for graphs and lists */
+.dark line[stroke="#F1F5F9"] {
+  stroke: #1E293B !important;
+}
+
+.dark text[fill="#0F172A"] {
+  fill: #94A3B8 !important;
+}
+
+.dark .bg-slate-50\/70 {
+  background-color: #121824 !important;
+}
+
+/* Premium Gold Shimmer, Text, and Shadow effects */
+@keyframes gold-shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.gold-gradient-shimmer {
+  background: linear-gradient(90deg, #9E7F3D, #C5A85C, #E6D5AC, #C5A85C, #9E7F3D);
+  background-size: 200% auto;
+  animation: gold-shimmer 6s ease infinite;
+}
+
+.gold-text-gradient {
+  background: linear-gradient(135deg, #F1E5C9 0%, #C5A85C 50%, #9E7F3D 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-box-shadow {
+  box-shadow: 0 4px 20px rgba(197, 168, 92, 0.15);
+}
+
+.dark .gold-box-shadow {
+  box-shadow: 0 4px 25px rgba(197, 168, 92, 0.25);
+}
+

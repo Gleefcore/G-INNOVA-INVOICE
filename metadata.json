@@ -1,0 +1,6 @@
+{
+  "name": "G Innova Invoice",
+  "description": "International premium SaaS invoicing platform with PDF and PNG exports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

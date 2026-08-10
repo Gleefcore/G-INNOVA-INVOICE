@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(orgId) {
+      return signedIn() &&
+        get(/databases/$(database)/documents/organizations/$(orgId)).data.ownerUid == request.auth.uid;
+    }
+
+    function isMember(orgId) {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/organizations/$(orgId)/members/$(request.auth.uid));
+    }
+
+    match /organizations/{orgId} {
+      allow create: if signedIn() && request.resource.data.ownerUid == request.auth.uid;
+      allow read, update: if isOwner(orgId) || isMember(orgId);
+      allow delete: if isOwner(orgId);
+
+      match /members/{userId} {
+        allow read: if isOwner(orgId) || isMember(orgId);
+        allow write: if isOwner(orgId);
+      }
+
+      match /{document=**} {
+        allow read, write: if isOwner(orgId) || isMember(orgId);
+      }
+    }
+  }
+}
